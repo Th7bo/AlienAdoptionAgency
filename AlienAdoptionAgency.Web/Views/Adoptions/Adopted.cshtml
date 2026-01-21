@@ -21,7 +21,7 @@
                 <td>@adoptionRequest.ApplicantName</td>
                 <td>@adoptionRequest.RequestDate</td>
                 <td>
-                        <a class="btn btn-primary">View Details</a>
+                        <a class="btn btn-primary" asp-controller="Aliens" asp-action="Details" asp-route-id="@adoptionRequest.AlienId">View Details</a>
                 </td>
             </tr>
         }

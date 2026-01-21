@@ -5,9 +5,17 @@ namespace AlienAdoptionAgency.Web.Controllers
 {
     public class AdoptionsController : Controller
     {
+
+        private readonly IAdoptionRepository _adoptionRepository;
+
+        public AdoptionsController(IAdoptionRepository adoptionRepository)
+        {
+            _adoptionRepository = adoptionRepository;
+        }
+
         public IActionResult Adopted()
         {
-            throw new NotImplementedException();
+            return View(_adoptionRepository.GetAllAdoptionRequests());
         }
     }
 }

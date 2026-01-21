@@ -22,7 +22,7 @@
                 <td>@alien.Species</td>
                 <td>@alien.Planet</td>
                 <td>
-                    <a class="btn btn-primary">View Details</a>
+                        <a class="btn btn-primary" asp-controller="Aliens" asp-action="Details" asp-route-id="@alien.AlienId">View Details</a>
                 </td>
             </tr>
         }

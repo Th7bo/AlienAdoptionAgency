@@ -55,21 +55,25 @@ namespace AlienAdoptionAgency.Infrastructure
 
         public void AddAlien(Alien alien)
         {
-            // Add the alien to the database
-            throw new NotImplementedException();
+            _dbContext.Aliens.Add(alien);
+            _dbContext.SaveChanges();
         }
 
         public int GetTotalAlienCount()
         {
             // Return the total amount of aliens
-            throw new NotImplementedException();
+            return _dbContext.Aliens.Count();
         }
 
         public IList<Alien> GetAliensPaged(int pagenumber = 0, int pageSize = 5)
         {
             // Return only the aliens associated with the pagenumber 
             // Sorted by name
-            throw new NotImplementedException();
+            return _dbContext.Aliens
+                .OrderBy(a => a.Name)
+                .Skip(pagenumber * pageSize)
+                .Take(pageSize)
+                .ToList();
         }
     }
 }
