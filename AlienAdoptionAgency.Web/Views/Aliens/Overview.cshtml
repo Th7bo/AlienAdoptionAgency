@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "Overview";
+}
+
+<h1>All aliens</h1>
+<div class="table-responsive">
+    <table class="table table-dark text-white">
+        <thead >
+            <tr class="font-monospace">
+                <th>Name</th>
+                <th>Species</th>
+                <th>Planet</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+                    <td>Name</td>
+                    <td>Species</td>
+                    <td>Planet</td>
+                    <td>
+                        @* Show the correct badge per Alien *@
+                            <span class="badge bg-success">Adoptable</span>
+                            <span class="badge bg-danger">Not Adoptable</span>
+                    </td>
+                    <td>
+                        <a class="btn btn-primary">View Details</a>
+                    </td>
+                </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- 
+    This pagination works if Model contains the right properties
+    Do not change code below, just get it out of the comment! 
+-->
+@* 
+<nav>
+    <ul class="pagination justify-content-center mt-5">
+        
+        @if (Model.CurrentPage > 0)
+        {
+            <li class="page-item">
+                <a asp-route-page="@(Model.CurrentPage - 1)" class="page-link">Previous</a>
+            </li>
+        }
+
+        @for (var i = 0; i < Model.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                <a asp-route-page="@i" class="page-link">@(i+1)</a>
+            </li>
+        }
+
+        @if (Model.CurrentPage < Model.TotalPages - 1)
+        {
+             <li class="page-item">
+                <a asp-route-page="@(Model.CurrentPage + 1)" class="page-link">Next</a>
+            </li>
+        }
+    </ul>
+</nav>
+*@
